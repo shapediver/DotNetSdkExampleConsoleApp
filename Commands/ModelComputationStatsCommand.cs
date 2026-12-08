@@ -49,9 +49,9 @@ namespace DotNetSdkSampleConsoleApp.Commands
                         throw new Exception("When specifying a date range, both --from and --to must be provided.");
 
                     var styles = System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal;
-                    if (!DateTime.TryParse(From, System.Globalization.CultureInfo.InvariantCulture, styles, out var parsedFrom))
+                    if (!DateTime.TryParseExact(From, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, styles, out var parsedFrom))
                         throw new Exception($"Could not parse --from date '{From}'. Expected format yyyy-MM-dd.");
-                    if (!DateTime.TryParse(To, System.Globalization.CultureInfo.InvariantCulture, styles, out var parsedTo))
+                    if (!DateTime.TryParseExact(To, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, styles, out var parsedTo))
                         throw new Exception($"Could not parse --to date '{To}'. Expected format yyyy-MM-dd.");
 
                     // first day 00:00 to last day 24:00 (i.e. the start of the day after the last day)
@@ -112,8 +112,8 @@ namespace DotNetSdkSampleConsoleApp.Commands
                 var gbSdk = sdk.GeometryBackendClient.CreateLowLevelApi(model.BackendSystem.ModelViewUrl, token.Data.AccessToken);
 
                 // query model computations
-                var timestampFrom = rangeFrom.ToString("yyyyMMddHHmmssfff");
-                var timestampTo = rangeTo.ToString("yyyyMMddHHmmssfff");
+                var timestampFrom = rangeFrom.ToString("yyyyMMddHHmmssfff", System.Globalization.CultureInfo.InvariantCulture);
+                var timestampTo = rangeTo.ToString("yyyyMMddHHmmssfff", System.Globalization.CultureInfo.InvariantCulture);
                 var order = RequestModelComputationQueryOrder.Desc;
 
                 // collect computation stats for exporting a csv and json file

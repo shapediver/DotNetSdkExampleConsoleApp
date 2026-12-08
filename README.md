@@ -418,7 +418,11 @@ Copyright ©  2024
 
   -i, --identifier    Identifier of the model (slug, model id, geometry backend model id, or ticket)
 
-  -d, --days          Number of past days to inspect computation stats for
+  -d, --days          Number of past days to inspect computation stats for (ignored when --from and --to are given)
+
+  -f, --from          First day of the requested statistics (yyyy-MM-dd), inclusive. Must be used together with --to.
+
+  -t, --to            Last day of the requested statistics (yyyy-MM-dd), inclusive (covered until 24:00). Must be used together with --from.
 
   -k, --key_id        ShapeDiver access key id (browser based authentication will be used if not specified)
 
@@ -459,6 +463,12 @@ Milliseconds used to process the request (time_processing) - Min,Avg,Mag: 80,679
 Milliseconds the request waited before being processed (time_wait) - Min,Avg,Mag: 5,96,9966 - p01,p05,p10,p25,p50,p75,p90,p95,p99: 8,9,10,11,14,18,26,37,3829
 Milliseconds used to answer the request (time_completion) - Min,Avg,Mag: 95,6889,107576 - p01,p05,p10,p25,p50,p75,p90,p95,p99: 195,951,2300,3841,6675,8564,11259,13830,22410
 Size of resulting data in bytes (size_assets) - Min,Avg,Mag: 0,2544323,160774684 - p01,p05,p10,p25,p50,p75,p90,p95,p99: 0,0,0,520052,871936,1987512,2586160,2827340,70641924
+```
+
+Statistics for a fixed date range, from 1 October 00:00 to 31 October 24:00 (UTC):
+
+```
+C:\Users\...\DotNetSdkSampleConsoleApp\bin\Debug>DotNetSdkSampleConsoleApp.exe model-computation-stats -i https://www.shapediver.com/app/m/SUPPRESSED --from 2026-10-01 --to 2026-10-31
 ```
 
 
